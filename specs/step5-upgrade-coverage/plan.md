@@ -60,20 +60,20 @@ commands verified live before the page ships.
 
 **Files:** `site/first-integration.html` (only).
 
-- [ ] Step 1: Step 1 (download): refresh `0.7.2` → `0.13.0` in prose,
+- [x] Step 1: Step 1 (download): refresh `0.7.2` → `0.13.0` in prose,
       `tar` command, folder name, SVG figure text; add "examples
       current as of December 2026 — use your downloaded version".
-- [ ] Step 2: add checksum block inside step 1 (nested `<ul>`, two
+- [x] Step 2: add checksum block inside step 1 (nested `<ul>`, two
       `<li>`): download `SHA256SUMS` from the same release; then
       `<pre><code>grep " hermes-0.13.0.tar.gz" SHA256SUMS | sha256sum -c -</code></pre>`
       expecting `...tar.gz: OK`; plus the macOS line
       `<code>... | shasum -a 256 -c -</code>`; one sentence: a FAILED
       line means the download is bad — delete and re-download.
-- [ ] Step 3: Step 2 (installer): replace "safe to run again any time"
+- [x] Step 3: Step 2 (installer): replace "safe to run again any time"
       with the honest upgrade text per spec (safe to re-run; refreshes
       in place; from 0.14.0 it prints a reload reminder at the end; a
       0.13.0-era installer does not — use the Upgrading step's command).
-- [ ] Step 4: add new top-level step 3 "Upgrading later" (the list
+- [x] Step 4: add new top-level step 3 "Upgrading later" (the list
       becomes 4 top-level `<li>`): nested walk-through per spec — fresh
       checksum-verified download → re-run installer → reload command
       line → verify: doctor `0 FAIL`, then the positive
@@ -81,7 +81,7 @@ commands verified live before the page ships.
       with its failure shape noted; link onward to the existing
       check-it-works page as the follow-on. Old step 3 becomes step 4
       by list position — check any prose that says "step 3" and fix.
-- [ ] Step 5: run `python3 tools/test_check_site.py` (unit) and
+- [x] Step 5: run `python3 tools/test_check_site.py` (unit) and
       `python3 tools/check_site.py` (full, networked) — both PASS.
 
 ### Task 3: Ready flip + merge gates
