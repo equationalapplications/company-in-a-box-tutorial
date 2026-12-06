@@ -90,7 +90,9 @@ step (renumbered to step 4 by position in the list):
    `python3 ~/.hermes/plugins/curated-thoughts/scripts/ct_doctor.py check`
    and expect `0 FAIL`; then prove a skill actually resolves in a fresh
    session:
-   `hermes -s curated-thoughts:curated-thoughts-usage -z "Reply with the names of your curated-thoughts skills."`
+   `hermes -s curated-thoughts:curated-thoughts-usage -z "Reply with ONLY the names of your curated-thoughts skills, comma-separated."`
+   (the prompt verified live per the ledger; an earlier draft of this
+   spec showed a shorter prompt — the ledger's verified line rules).
    A wrong or stale registry fails this loudly (`Error: unknown_skill`
    is the verified failure shape for a name the live session cannot
    resolve).

@@ -138,7 +138,8 @@
       again; turning it on reloads the running gateway:<br>
       <pre><code>hermes plugins disable curated-thoughts &amp;&amp; hermes plugins enable curated-thoughts</code></pre>
       If anything still looks stale, restarting the gateway is the
-      surefire fallback.</li>
+      surefire fallback:
+      <pre><code>hermes gateway restart</code></pre></li>
       <li>Verify. The doctor should report <code>0 FAIL</code>:<br>
       <pre><code>python3 ~/.hermes/plugins/curated-thoughts/scripts/ct_doctor.py check</code></pre>
       Then ask Hermes to list the plugin's skills:<br>
