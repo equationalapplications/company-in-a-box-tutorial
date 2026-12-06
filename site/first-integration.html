@@ -45,15 +45,32 @@
     releases sitting next to it — those are for other harnesses. A
     <code>.tar.gz</code> file (a tarball) is a zipped folder; unpack it in
     a terminal:<br>
-    <pre><code>tar xzf hermes-0.7.2.tar.gz</code></pre>
-    (<code>0.7.2</code> is an example — use the name of the file you
-    downloaded.) You now have a <code>hermes-0.7.2/</code> folder; your
-    version number replaces <code>0.7.2</code> in every command below.</li>
+    <pre><code>tar xzf hermes-0.13.0.tar.gz</code></pre>
+    (<code>0.13.0</code> is an example, current as of December 2026 — use
+    the name of the file you downloaded.) You now have a
+    <code>hermes-0.13.0/</code> folder; your version number replaces
+    <code>0.13.0</code> in every command below. Before you unpack, check
+    the download is intact:
+    <ul>
+      <li>From the same release, also download the file named
+      <code>SHA256SUMS</code> into the same folder as the tarball. It
+      lists the expected fingerprint of each file.</li>
+      <li>Compare fingerprints:<br>
+      <pre><code>grep " hermes-0.13.0.tar.gz" SHA256SUMS | sha256sum -c -</code></pre>
+      You should see <code>hermes-0.13.0.tar.gz: OK</code>. On macOS, if
+      <code>sha256sum</code> isn't found, use this instead:<br>
+      <pre><code>grep " hermes-0.13.0.tar.gz" SHA256SUMS | shasum -a 256 -c -</code></pre></li>
+      <li>If you see <code>FAILED</code>, the download is bad — delete it
+      and download again.</li>
+    </ul></li>
     <li>Run the installer. A plugin is an add-on that Hermes loads; the
     installer copies everything into place under
     <code>~/.hermes/plugins/curated-thoughts/</code>. It is safe to run
-    again any time and needs no administrator rights:<br>
-    <pre><code>bash hermes-0.7.2/scripts/install.sh</code></pre>
+    again, refreshes the files in place, and needs no administrator
+    rights. From release 0.14.0 it also prints a reload step at the end;
+    a 0.13.0-era installer does not, so use the command in the
+    “Upgrading later” step either way:<br>
+    <pre><code>bash hermes-0.13.0/scripts/install.sh</code></pre>
     What you should see: near the end, under <code>== Plugin enablement
     ==</code>, either an <code>OK:</code> line or a block to paste; the
     run finishes with <code>== Done ==</code>. The installer never
@@ -111,12 +128,34 @@
   enabled:
     - curated-thoughts</code></pre></li>
     </ul></li>
+    <li>Upgrading later. When a newer <code>hermes-v…</code> release
+    appears, you update in place:
+    <ul>
+      <li>Download the new release and its <code>SHA256SUMS</code>,
+      verify it as in the first step, unpack it, and run its
+      <code>scripts/install.sh</code> again.</li>
+      <li>Make Hermes pick up the new files. Turn the plugin off and on
+      again; turning it on reloads the running gateway:<br>
+      <pre><code>hermes plugins disable curated-thoughts &amp;&amp; hermes plugins enable curated-thoughts</code></pre>
+      If anything still looks stale, restarting the gateway is the
+      surefire fallback:
+      <pre><code>hermes gateway restart</code></pre></li>
+      <li>Verify. The doctor should report <code>0 FAIL</code>:<br>
+      <pre><code>python3 ~/.hermes/plugins/curated-thoughts/scripts/ct_doctor.py check</code></pre>
+      Then ask Hermes to list the plugin's skills:<br>
+      <pre><code>hermes -s curated-thoughts:curated-thoughts-usage -z "Reply with ONLY the names of your curated-thoughts skills, comma-separated."</code></pre>
+      A reply naming the <code>curated-thoughts:*</code> skills means the
+      upgrade took. <code>Error: unknown_skill</code> is what a stale
+      registry looks like — repeat the reload. Next, the
+      <a href="check-it-works.html">check-it-works page</a> tests memory
+      end to end.</li>
+    </ul></li>
   </ol>
 
   <figure>
     <svg viewBox="0 0 560 280" role="img" aria-label="The installer puts the plugin in the plugins folder and prints config blocks that go inside config.yaml's two sections">
       <rect x="40" y="20" width="140" height="40" rx="8" fill="#ffffff" stroke="#1f2430"/>
-      <text x="110" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#1f2430">hermes-0.7.2.tar.gz</text>
+      <text x="110" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#1f2430">hermes-0.13.0.tar.gz</text>
       <text x="110" y="52" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5a6272">unpack it</text>
       <line x1="180" y1="40" x2="215" y2="40" stroke="#5a6272" stroke-width="2"/>
       <polygon points="220,40 210,35 210,45" fill="#5a6272"/>
