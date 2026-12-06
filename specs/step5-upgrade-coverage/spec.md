@@ -1,7 +1,11 @@
 # Step 5 upgrade coverage: Upgrading walkthrough, checksum step, example refresh
 
 **Date:** 2026-12-06
-**Status:** Draft — awaiting owner review
+**Status:** Reviewed — owner approved the design (Discord msgs
+1579187077235343474 + 1579187133334290583 + 1579187141270044874,
+2026-12-06), including keeping `0.13.0` as the concrete verified asset,
+the 0.14.0+ note on the installer's printed reminder, and the macOS
+checksum variant. Implementation authorized.
 **Branch:** docs/step5-upgrade-coverage
 **Issue:** curated-thoughts-integrations#135 (tutorial side of the same
 upgrade path as CTI #134; the doctor + installer half ships in that repo)
@@ -45,19 +49,29 @@ currently has 3 — this design adds one, leaving 4). One topic per page;
   visible.
 - Extend this step with the checksum verify, taught as its own nested
   block inside step 1 (keeps the top-level count at 4): download
-  `SHA256SUMS` from the same release, then
-  `sha256sum --check --ignore-missing SHA256SUMS`
-  inside the download folder, and what a good line looks like. The
-  exact flag set is re-verified against the real asset before ship.
+  `SHA256SUMS` from the same release, then verify the tarball with one
+  portable line that works on Linux and macOS,
+  `grep " hermes-0.13.0.tar.gz" SHA256SUMS | sha256sum -c -`
+  (macOS ships `shasum`; its variant
+  `grep " hermes-0.13.0.tar.gz" SHA256SUMS | shasum -a 256 -c -` is
+  printed alongside — the tutorial's audience includes macOS readers
+  per the setup page). Piping the one matching line through `check`
+  avoids both tools' different handling of not-yet-downloaded files.
+  The GNU `sha256sum` form is verified against the real
+  `hermes-v0.13.0` assets before ship; the `shasum` form is verified
+  against its documented flags and labeled as such.
 
 ### Step 2 — installer, honest about upgrades
 
 Keep the step, but replace the bare "safe to run again any time"
 promise with: safe to re-run; on an upgrade it refreshes files in place
-and prints a reload step at the end — follow it before trusting the
-upgrade. (The printed reload step itself ships in the CTI #134 PR, not
-here; this page teaches the command either way, so the page does not
-depend on having the newest installer.)
+— and from release `0.14.0` onward it prints a reload step at the end;
+follow it before trusting the upgrade. (A `0.13.0`-era installer does
+not print the reminder — readers on `0.13.0` should jump straight to
+the Upgrading step, which teaches the reload command itself. The
+printed reminder ships in the CTI #134 PR, not here; this page teaches
+the command either way, so the page does not depend on having the
+newest installer.)
 
 ### New step 3 — "Upgrading later"
 
@@ -98,10 +112,13 @@ the existing routing pattern for skip-ahead readers.
   `<li>` count ≤ 5, `data-topic` unchanged, redaction grep clean,
   footer byte-identical, no new `<script>`.
 - Command ground truth (all before ready flip, recorded with output):
-  `sha256sum --check` against the real `hermes-v0.13.0` assets in a
-  scratch dir; `hermes plugins disable/enable` surface check (`--help`
-  level — the reload path itself is not exercised on the live shared
-  gateway without an owner go); doctor command as installed today;
+  `grep " hermes-0.13.0.tar.gz" SHA256SUMS | sha256sum -c -` against
+  the real `hermes-v0.13.0` assets in a scratch dir (both the good
+  tarball and a corrupted copy — the corrupted copy must fail); the
+  `shasum -a 256` variant checked against its documented flags;
+  `hermes plugins disable/enable` surface check (`--help` level — the
+  reload path itself is not exercised on the live shared gateway
+  without an owner go); doctor command as installed today;
   `hermes -s curated-thoughts:curated-thoughts-usage -z …` one real
   launch resolving the skill, plus the bogus-name failure shape.
 - Pages deploy: merge to `main` triggers `pages.yml`; verify the live
