@@ -97,7 +97,7 @@ step (renumbered to step 4 by position in the list):
 
 The wording avoids the nonexistent `hermes plugins activate` command
 that CTI #134's scope comment cites; the correction is ruled in the
-companion CTI spec review (one wording rules both repos' surfaces).
+owner ruling recorded on CTI #136 + #134 (issuecomment-7461643438); one wording rules both repos' surfaces).
 
 ### Cross-links
 
