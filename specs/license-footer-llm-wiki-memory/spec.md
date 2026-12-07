@@ -39,6 +39,15 @@ of them" grammatically claims a dependency on all three named projects while
 the evidence names only LLM Wiki Memory. Wording narrowed to "built on LLM
 Wiki Memory" - same clarification intent, referent now exact.
 
+## Rung-3 folds (2026-12-07)
+
+- Dropped "runs on your own machine" from the links.html bullet: the
+  expo-llm-wiki packages are MIT libraries an app embeds, not a standalone
+  local runtime; the runtime claim had no receipt (INTENT rule 4).
+- Spec now covers the links.html bullet itself: rung 2 requested the
+  directory entry, and this section records it as an approved part of the
+  change rather than an out-of-scope addition.
+
 ## Alignment with INTENT.md
 
 - **Rule 4 (accuracy over plausibility):** the "built on top of them" claim is
