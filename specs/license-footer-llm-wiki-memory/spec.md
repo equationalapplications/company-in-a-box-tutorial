@@ -19,7 +19,7 @@ IP ambiguity.
 > This tutorial is free and open source under the MIT license. Curated
 > Thoughts, Curated Thoughts Integrations, and LLM Wiki Memory are also
 > MIT-licensed open source; SynapseTree is our hosted memory service built on
-> top of them.
+> LLM Wiki Memory.
 
 - LLM Wiki Memory links to `https://github.com/equationalapplications/expo-llm-wiki`
   (verified: HTTP 200, `package.json` license MIT).
@@ -31,6 +31,13 @@ IP ambiguity.
   title/body/SVG, `the-pattern.html` pointer, `links.html` hosted-option
   description) are vendor-description pointers under the site spec's
   established rules and stay as written.
+
+## Rung-2 adjudicated narrowing (2026-12-07)
+
+Tier-1.5 rung 2 (sonnet review-depth xhigh) returned a MAJOR: "built on top
+of them" grammatically claims a dependency on all three named projects while
+the evidence names only LLM Wiki Memory. Wording narrowed to "built on LLM
+Wiki Memory" - same clarification intent, referent now exact.
 
 ## Alignment with INTENT.md
 
