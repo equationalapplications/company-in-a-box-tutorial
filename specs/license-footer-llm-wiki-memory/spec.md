@@ -29,7 +29,7 @@ the rung-2 MAJOR narrowed it to "built on LLM Wiki Memory" (see below).
 The links.html bullet added at rung 2, in the "When the company grows"
 section before the SynapseTree entry:
 
-> LLM Wiki Memory - the open-source memory engine behind SynapseTree; MIT licensed
+> LLM Wiki Memory — the open-source memory engine behind SynapseTree; MIT licensed
 
 - LLM Wiki Memory links to `https://github.com/equationalapplications/expo-llm-wiki`
   (verified: HTTP 200, `package.json` license MIT).
