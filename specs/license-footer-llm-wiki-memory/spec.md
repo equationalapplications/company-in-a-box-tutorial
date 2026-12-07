@@ -1,6 +1,8 @@
 # Spec — License footer correction: LLM Wiki Memory is the MIT layer; SynapseTree is hosted
 
-Status: Approved by Kurt 2026-12-07 (Discord thread 1549485073689092267, Gate B);
+Status: footer sentence approved by Kurt 2026-12-07 (Discord thread
+1549485073689092267, Gate B); the links.html bullet below was added by the
+review ladder (rung-2 MINOR fold) and is pending owner sign-off;
 reviewer-verified link/license receipts in the PR body
 Date: 2026-12-07
 
@@ -20,6 +22,14 @@ IP ambiguity.
 > Thoughts, Curated Thoughts Integrations, and LLM Wiki Memory are also
 > MIT-licensed open source; SynapseTree is our hosted memory service built on
 > LLM Wiki Memory.
+
+Owner approval (Gate B) covered the original wording "built on top of them";
+the rung-2 MAJOR narrowed it to "built on LLM Wiki Memory" (see below).
+
+The links.html bullet added at rung 2, in the "When the company grows"
+section before the SynapseTree entry:
+
+> LLM Wiki Memory - the open-source memory engine behind SynapseTree; MIT licensed
 
 - LLM Wiki Memory links to `https://github.com/equationalapplications/expo-llm-wiki`
   (verified: HTTP 200, `package.json` license MIT).
